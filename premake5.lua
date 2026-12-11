@@ -30,7 +30,7 @@ if io.readfile(gen .. "/zstd.h") ~= zstdShim then
 end
 
 function UseTmxlite()
-    includedirs { TmxliteIncludeDir }
+    includedirs { TmxliteIncludeDir, AssimpPugixmlIncludeDir } -- the baker also reads Tiled XML with pugixml directly
     defines { "TMXLITE_STATIC" }
     links { "tmxlite" }
 end
