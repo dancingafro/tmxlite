@@ -31,6 +31,7 @@ end
 
 function UseTmxlite()
     includedirs { TmxliteIncludeDir, AssimpPugixmlIncludeDir } -- the baker also reads Tiled XML with pugixml directly
+    includedirs(AssimpZlibIncludeDirs) -- and inflates compressed layer data itself to cap its size before tmxlite does
     defines { "TMXLITE_STATIC" }
     links { "tmxlite" }
 end
